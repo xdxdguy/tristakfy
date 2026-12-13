@@ -77,7 +77,8 @@ tailscale serve --bg 8000
 ```
 - The first time, it may say HTTPS / Serve isn't enabled on your tailnet and show a link. Open the link, click **Enable**, then run the command again.
 - It prints an address like **`https://your-pc.tail1234.ts.net`**. That's your app's address. Write it down.
-- You only do this once: it keeps working after restarts. (If your server ever starts on a different port, run it again with the new port.)
+- You only do this once: it keeps working after restarts.
+- **Keep the port fixed:** in the app folder, copy `.env.example` to a new file named `.env` and add the line `PORT=8000` (your port from step 3). Otherwise, if another program grabs that port some day, the server quietly starts on the next one, Tailscale keeps sending your phone to the old one, and the phone can't connect. If that ever happens, the server window shows a `!!` warning with the exact `tailscale serve` command to run.
 
 If Windows says `tailscale` isn't recognised, close and reopen PowerShell, or use the full path: `"C:\Program Files\Tailscale\tailscale.exe" serve --bg 8000`.
 

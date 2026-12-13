@@ -770,7 +770,12 @@ if __name__ == "__main__":
 
     import uvicorn
 
-    port = _free_port(int(os.environ.get("PORT", "8000")))
+    wanted = int(os.environ.get("PORT", "") or "8000")
+    port = _free_port(wanted)
+    if port != wanted:
+        print(f"\n  !! Port {wanted} is in use by another program, so this time the server uses {port}.\n"
+              f"  !! Your phone won't reach it until Tailscale points there too:  tailscale serve --bg {port}\n"
+              f"  !! (or close the program using port {wanted} and start the server again)", flush=True)
     host = os.environ.get("HOST", "").strip() or "127.0.0.1"
     url = f"http://localhost:{port}"
     who = "only this PC (and your phone through Tailscale)" if host in ("127.0.0.1", "localhost") else f"any device that can reach {host}"
